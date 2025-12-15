@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package monitoring;
+
+service Monitor {
+    rpc CommandStream(stream ClientMessage) returns (stream ServerMessage);
+}
+
+message ClientMessage {
+    oneof content {
+        MonitoringData data = 1;
+        CommandResult result = 2;
+    }
+}
+
+message ServerMessage {
+    string command = 1;
+    string command_id = 2;
+}
+
+message MonitoringData {
+    string timestamp = 1;
+    string hostname = 2;
+    string metric = 3;
+    string value = 4;
+}
+
+message CommandResult {
+    string command_id = 1;
+    string output = 2;
+    bool success = 3;
+}
